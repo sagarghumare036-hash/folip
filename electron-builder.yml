@@ -1,0 +1,15 @@
+appId: app.folio.reader
+productName: Folio
+directories:
+  output: dist
+files:
+  - out/**/*
+  - package.json
+asarUnpack:
+  - "**/*.node"
+win:
+  target: nsis
+mac:
+  target: dmg
+linux:
+  target: AppImage

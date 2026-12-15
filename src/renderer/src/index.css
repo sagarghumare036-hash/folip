@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --font-ui: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+  --font-reading: 'Literata Variable', Georgia, serif;
+}
+
+/* A theme is a background, a text colour and an accent; everything else is mixed from those. */
+:root,
+[data-theme='day'] { --bg: #fbfbf9; --fg: #1d1d1b; --accent: #2c5f8d; --accent-fg: #ffffff; color-scheme: light; }
+[data-theme='sepia'] { --bg: #f1e6cc; --fg: #3b2f1f; --accent: #556b3d; --accent-fg: #ffffff; color-scheme: light; }
+[data-theme='night'] { --bg: #1f2023; --fg: #d9d9d4; --accent: #8fb8e0; --accent-fg: #10202e; color-scheme: dark; }
+[data-theme='amoled'] { --bg: #000000; --fg: #cfcfca; --accent: #8fb8e0; --accent-fg: #10202e; color-scheme: dark; }
+[data-theme='custom'] { --bg: #1e2a24; --fg: #e3ead8; --accent: color-mix(in srgb, var(--fg) 72%, var(--bg)); --accent-fg: var(--bg); }
+html {
+  --surface: color-mix(in srgb, var(--bg) 93%, var(--fg));
+  --muted: color-mix(in srgb, var(--fg) 58%, var(--bg));
+  --line: color-mix(in srgb, var(--bg) 85%, var(--fg));
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  overflow: hidden;
+}
+* { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+::selection { background: color-mix(in srgb, var(--accent) 32%, transparent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button { cursor: default; }
+
+/* ---------- reading surface ---------- */
+.reader-prose {
+  font-family: var(--r-font);
+  font-size: var(--r-size);
+  line-height: var(--r-lh);
+  text-align: var(--r-align);
+  color: var(--fg);
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+.reader-prose p { margin: 0 0 var(--r-para); }
+.reader-prose h1, .reader-prose h2, .reader-prose h3, .reader-prose h4, .reader-prose h5, .reader-prose h6 {
+  font-weight: 650; line-height: 1.25; margin: 1.8em 0 0.6em; text-align: left; text-wrap: balance; hyphens: manual;
+  scroll-margin-top: 1.5rem;
+}
+.reader-prose h1 { font-size: 1.7em; }
+.reader-prose h2 { font-size: 1.4em; }
+.reader-prose h3 { font-size: 1.2em; }
+.reader-prose h4, .reader-prose h5, .reader-prose h6 { font-size: 1.05em; }
+.reader-prose section > :first-child { margin-top: 0; }
+.reader-prose section + section { margin-top: 3em; }
+.reader-prose[data-format='pdf'] section + section { margin-top: 0; }
+.reader-prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.15em; }
+.reader-prose blockquote { margin: 1.2em 0; padding-left: 1em; border-left: 2px solid var(--line); color: var(--muted); }
+.reader-prose ul, .reader-prose ol { margin: 0 0 var(--r-para); padding-left: 1.5em; }
+.reader-prose li { margin: 0.2em 0; }
+.reader-prose hr { border: 0; border-top: 1px solid var(--line); width: 30%; margin: 2em auto; }
+.reader-prose img { display: block; max-width: 100%; height: auto; margin: 1em auto; }
+.reader-prose pre, .reader-prose code { font-family: 'Cascadia Mono', Consolas, 'SF Mono', monospace; }
+.reader-prose code { background: var(--surface); padding: 0.1em 0.3em; border-radius: 3px; font-size: 0.9em; }
+.reader-prose pre { background: var(--surface); padding: 0.8em 1em; border-radius: 4px; overflow-x: auto; font-size: 0.88em; line-height: 1.5; text-align: left; margin: 0 0 var(--r-para); }
+.reader-prose pre code { background: none; padding: 0; }
+.reader-prose table { border-collapse: collapse; margin: 1em 0; font-size: 0.95em; display: block; overflow-x: auto; text-align: left; }
+.reader-prose th, .reader-prose td { border: 1px solid var(--line); padding: 0.35em 0.6em; }
+
+/* Paged mode: the article is one tall column per page, laid out side by side and clipped by its parent. */
+.reader-prose.paged p { orphans: 2; widows: 2; }
+.reader-prose.paged h1, .reader-prose.paged h2, .reader-prose.paged h3 { break-after: avoid; }
+.reader-prose.paged img { max-height: var(--page-h); object-fit: contain; break-inside: avoid; }
+.reader-prose.paged section + section { break-before: column; margin-top: 0; }
+.reader-prose.paged[data-format='pdf'] section + section { break-before: auto; }
+
+/* Original-layout PDF pages are white; on dark themes, invert them rather than glare. */
+.pdf-dark { filter: invert(0.92) hue-rotate(180deg); }
